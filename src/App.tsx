@@ -1,41 +1,40 @@
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Provider } from "jotai";
-import Index from "./pages/Index";
-import Start from "./pages/Start";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import Quiz from "./pages/Quiz";
-import Expense from "./pages/Expense";
-import NotFound from "./pages/NotFound";
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StatusBar } from 'react-native';
 
-const queryClient = new QueryClient();
+import Login from './screens/Login';
+import Start from './screens/Start';
+import Register from './screens/Register';
+import Dashboard from './screens/Dashboard';
+import Quiz from './screens/Quiz';
+import Expense from './screens/Expense';
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <Provider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/start" element={<Start />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/quiz" element={<Quiz />} />
-            <Route path="/expenses/add" element={<Expense />} />
-            <Route path="/expenses" element={<Expense />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </Provider>
-  </QueryClientProvider>
-);
+const Stack = createStackNavigator();
+
+const App = () => {
+  return (
+    <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" />
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Login"
+          screenOptions={{
+            headerShown: false
+          }}
+        >
+          <Stack.Screen name="Login" component={Login} />
+          <Stack.Screen name="Start" component={Start} />
+          <Stack.Screen name="Register" component={Register} />
+          <Stack.Screen name="Dashboard" component={Dashboard} />
+          <Stack.Screen name="Quiz" component={Quiz} />
+          <Stack.Screen name="Expense" component={Expense} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
+  );
+};
 
 export default App;

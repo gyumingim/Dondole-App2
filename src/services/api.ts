@@ -1,5 +1,5 @@
 
-// Mock API service
+// Mock API service for React Native
 
 // Simulate API delay
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
