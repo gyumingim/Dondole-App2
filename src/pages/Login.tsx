@@ -42,7 +42,7 @@ const Login = () => {
           loggedIn: true,
           userId: response.data.id,
           username: response.data.username,
-          userType: response.data.userType
+          userType: response.data.userType as 'user' | 'guardian'
         });
         
         // Show a success alert
