@@ -1,73 +1,37 @@
-# Welcome to your Lovable project
+# 돈돌씨 (Dondole-App2)
 
-## Project info
+아이·보호자용 금융 교육 앱의 **초기 화면 시제품**. [Lovable](https://lovable.dev) 로 만든 Vite + React 코드를 React Native 로 옮기던 중에 멈췄다.
 
-**URL**: https://lovable.dev/projects/2ea343bf-0d82-4149-95d9-87da016fcb29
+이후 버전은 [Dondole-App-Final](https://github.com/gyumingim/Dondole-App-Final) 이다. **새로 이어서 개발한다면 그쪽을 쓸 것.** 이 저장소는 화면 흐름과 목업을 참고하는 용도다.
 
-## How can I edit this code?
+## 들어 있는 것
 
-There are several ways of editing your application.
+| 경로 | 내용 |
+|---|---|
+| `src/pages/` | 처음 만든 **웹** 화면: 로그인·시작·가입·대시보드·퀴즈·지출 |
+| `src/screens/` | 같은 화면의 **React Native** 버전 |
+| `src/App.tsx` | 현재 진입 화면. React Navigation 으로 `src/screens` 를 연결 |
+| `src/services/api.ts` | **가짜 API.** 사용자·지출·퀴즈가 코드에 고정돼 있다 |
+| `src/store/atoms.ts` | jotai 상태 (사용자·잔액·지출·수입) |
+| `src/components/` | shadcn-ui 부품과 공통 스타일 |
 
-**Use Lovable**
+## 실행
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2ea343bf-0d82-4149-95d9-87da016fcb29) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev      # http://localhost:8080
 ```
 
-**Edit a file directly in GitHub**
+시험 계정: `user1` / `password1`(아이), `guardian1` / `password1`(보호자). 실제 계정이 아니라 `api.ts` 에 적힌 예시다.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 알려진 문제
 
-**Use GitHub Codespaces**
+- 마지막 커밋에서 `src/App.tsx` 가 React Native 로 바뀌었지만 `npm run dev` 는 여전히 **Vite(웹)** 다. 웹 화면이 뜨는지 확인하지 않았다.
+- `app.json` 은 `assets/icon.png`, `assets/splash.png` 를 가리키지만 저장소에 `assets/` 가 없다.
+- 서버 연결이 없다. 새로고침하면 데이터가 처음으로 돌아간다.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 이어서 하려면
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/2ea343bf-0d82-4149-95d9-87da016fcb29) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+1. 웹과 앱 중 하나로 정한다. 웹이면 `App.tsx` 를 `src/pages` 로 되돌리고, 앱이면 Expo 설정과 `assets/` 를 채운다.
+2. `src/services/api.ts` 를 실제 서버 호출로 바꾼다.
+3. `src/pages` 와 `src/screens` 의 중복을 하나로 줄인다.
